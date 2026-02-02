@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Smart Event Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>Smart Event Dashboard</h1>
+
+    <div class="main">
+
+        <div class="box">
+            <h3>Add New Event</h3>
+
+            <label>Event Title</label>
+            <input type="text" id="title">
+
+            <label>Event Date</label>
+            <input type="date" id="date">
+
+            <label>Category</label>
+            <select id="category">
+                <option>Conference</option>
+                <option>Workshop</option>
+                <option>Meetup</option>
+            </select>
+
+            <label>Description</label>
+            <textarea id="desc"></textarea>
+
+            <button onclick="addEvent()">Add Event</button>
+        </div>
+
+        <div class="box">
+            <h3>My Events</h3>
+
+            <div class="actions">
+                <button onclick="clearEvents()">Clear All</button>
+                <button onclick="addSample()">Add Sample</button>
+            </div>
+
+            <div id="events">
+                <p id="msg">No events yet</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="box">
+        <h3>DOM Manipulation Demo</h3>
+        <p id="keyText">You Pressed: None</p>
+    </div>
+
+    <script>
+        function addEvent() {
+            var title = document.getElementById("title").value;
+            var date = document.getElementById("date").value;
+            var category = document.getElementById("category").value;
+            var desc = document.getElementById("desc").value;
+
+            if (title == "" || date == "") {
+                alert("Please enter title and date");
+                return;
+            }
+
+            document.getElementById("msg").style.display = "none";
+
+            var eventDiv = document.createElement("div");
+            eventDiv.className = "event";
+
+            var h4 = document.createElement("h4");
+            h4.innerText = title;
+
+            var small = document.createElement("small");
+            small.innerText = date + " | " + category;
+
+            var p = document.createElement("p");
+            p.innerText = desc;
+
+            eventDiv.appendChild(h4);
+            eventDiv.appendChild(small);
+            eventDiv.appendChild(p);
+
+            document.getElementById("events").appendChild(eventDiv);
+
+            document.getElementById("title").value = "";
+            document.getElementById("date").value = "";
+            document.getElementById("desc").value = "";
+        }
+
+        function clearEvents() {
+            var events = document.getElementById("events");
+            events.innerHTML = "";
+            events.innerHTML = "<p id='msg'>No events yet</p>";
+        }
+
+        function addSample() {
+            document.getElementById("msg").style.display = "none";
+
+            var e1 = document.createElement("div");
+            e1.className = "event";
+            e1.innerHTML = "<h4>College Seminar</h4><small>2026-02-15 | Conference</small>";
+
+            var e2 = document.createElement("div");
+            e2.className = "event";
+            e2.innerHTML = "<h4>Web Workshop</h4><small>2026-03-05 | Workshop</small>";
+
+            document.getElementById("events").appendChild(e1);
+            document.getElementById("events").appendChild(e2);
+        }
+
+        document.addEventListener("keydown", function (e) {
+            document.getElementById("keyText").innerText =
+                "You Pressed: " + e.key;
+        });
+    </script>
+
+</body>
+
+</html>
